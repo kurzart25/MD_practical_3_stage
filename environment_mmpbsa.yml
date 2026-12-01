@@ -1,0 +1,19 @@
+# Окружение для дополнительного задания (MM/GBSA и вычислительное аланиновое сканирование).
+# Ставится поверх ib-md: gmx берётся из ib-md (той же версии, что записала md.tpr),
+# AmberTools и gmx_MMPBSA — отсюда (им нужны свои версии Python и pandas).
+#   CONDA_PLUGINS_USE_SHARDED_REPODATA=false conda env create -f environment_mmpbsa.yml
+#   conda activate ib-md && conda activate --stack ib-mmpbsa
+name: ib-mmpbsa
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - ambertools=23.6
+  - mpi4py=4.0.1
+  - openmpi
+  - pip
+  - pip:
+      - pandas==1.5.3
+      - seaborn<0.13
+      - gmx_MMPBSA

@@ -1,0 +1,15 @@
+; em.mdp: минимизация энергии (steepest descent)
+integrator      = steep
+emtol           = 1000.0        ; стоп, когда Fmax < 1000 кДж/моль/нм
+emstep          = 0.01
+nsteps          = 50000
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+coulombtype     = PME
+rcoulomb        = 1.0
+vdwtype         = Cut-off
+vdw-modifier    = Potential-shift
+rvdw            = 1.0
+DispCorr        = EnerPres

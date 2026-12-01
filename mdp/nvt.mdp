@@ -1,0 +1,36 @@
+; nvt.mdp: 100 ps NVT, белок удерживается позиционными ограничениями
+define                  = -DPOSRES
+integrator              = md
+dt                      = 0.002
+nsteps                  = 50000         ; 100 ps
+
+nstlog                  = 500
+nstenergy               = 500
+nstcalcenergy           = 100
+nstxout-compressed      = 0             ; траектория эквилибрации не нужна
+
+continuation            = no
+constraint-algorithm    = lincs
+constraints             = h-bonds
+lincs-iter              = 1
+lincs-order             = 4
+
+cutoff-scheme           = Verlet
+nstlist                 = 10
+pbc                     = xyz
+coulombtype             = PME
+rcoulomb                = 1.0
+vdwtype                 = Cut-off
+vdw-modifier            = Potential-shift
+rvdw                    = 1.0
+DispCorr                = EnerPres
+
+tcoupl                  = V-rescale
+tc-grps                 = Protein Water_and_ions
+tau-t                   = 0.1     0.1
+ref-t                   = 300     300
+pcoupl                  = no
+
+gen-vel                 = yes
+gen-temp                = 300
+gen-seed                = -1            ; 03_equil.sh подставляет свой seed для каждой реплики

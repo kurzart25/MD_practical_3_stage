@@ -1,0 +1,20 @@
+# Индексные группы для обеих систем (gmx select -sf groups.sel -on index.ndx)
+# molindex 1 = barnase (цепь A), molindex 2 = barstar (цепь D)
+"System"          group "System";
+"Protein"         group "Protein";
+"Backbone"        group "Backbone";
+"C-alpha"         group "C-alpha";
+"Water_and_ions"  group "Water_and_ions";
+"Barnase"         molindex 1;
+"Barstar"         molindex 2;
+"Barnase_CA"      molindex 1 and name CA;
+"Barstar_CA"      molindex 2 and name CA;
+"Barnase_BB"      molindex 1 and name N CA C O;
+"Barstar_BB"      molindex 2 and name N CA C O;
+"Barnase_heavy"   molindex 1 and not name "H*";
+"Barstar_heavy"   molindex 2 and not name "H*";
+"Pos39_CB"        molindex 2 and resnr 39 and name CB;
+"Pocket"          (molindex 1 and resnr 27 83 87 102 and not name "H*" and not name N C O CA)
+                  or (molindex 2 and resnr 39 and name CA CB);
+"Res39"           molindex 2 and resnr 39;
+"Barstar_no39"    molindex 2 and not resnr 39;

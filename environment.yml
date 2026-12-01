@@ -1,0 +1,18 @@
+# CONDA_PLUGINS_USE_SHARDED_REPODATA=false conda env create -f environment.yml && conda activate ib-md
+# (переменная нужна, если кэш conda на NFS: иначе "database is locked", см. README)
+# VMD ставится отдельно: https://www.ks.uiuc.edu/Research/vmd/ (бесплатная регистрация)
+name: ib-md
+channels:
+  - conda-forge
+  - nodefaults         # не смешивать с каналом defaults
+dependencies:
+  - python=3.11
+  - gromacs>=2026      # готовые .tpr записаны GROMACS 2026.3; более старые версии их не прочитают
+  - mdanalysis>=2.0
+  - numpy
+  - matplotlib
+  - pdbfixer           # достройка разрывов цепи (тянет openmm)
+  - apbs               # электростатика (необязательно)
+  - pip
+  - pip:
+      - pdb2pqr        # электростатика (необязательно)

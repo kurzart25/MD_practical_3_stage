@@ -1,0 +1,10 @@
+; ions.mdp: используется только для получения .tpr перед gmx genion
+integrator      = steep
+emtol           = 1000.0
+nsteps          = 50000
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+coulombtype     = cutoff
+rcoulomb        = 1.0
+rvdw            = 1.0

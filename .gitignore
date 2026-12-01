@@ -1,0 +1,19 @@
+# Результаты расчётов не кладём в git: готовые траектории идут через GitHub Releases
+systems*/
+structures_hip/
+release/
+results/
+logs/
+.snakemake/
+electrostatics/
+structures/1brs_AD_*.pdb
+structures/my_*.pdb
+*.xtc
+*.trr
+*.edr
+*.tpr
+*.cpt
+*.log
+\#*\#
+__pycache__/
+*.dat

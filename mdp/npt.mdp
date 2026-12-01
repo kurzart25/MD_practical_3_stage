@@ -1,0 +1,40 @@
+; npt.mdp: 200 ps NPT, белок удерживается позиционными ограничениями
+define                  = -DPOSRES
+integrator              = md
+dt                      = 0.002
+nsteps                  = 100000        ; 200 ps
+
+nstlog                  = 500
+nstenergy               = 500
+nstcalcenergy           = 100
+nstxout-compressed      = 0
+
+continuation            = yes
+constraint-algorithm    = lincs
+constraints             = h-bonds
+lincs-iter              = 1
+lincs-order             = 4
+
+cutoff-scheme           = Verlet
+nstlist                 = 10
+pbc                     = xyz
+coulombtype             = PME
+rcoulomb                = 1.0
+vdwtype                 = Cut-off
+vdw-modifier            = Potential-shift
+rvdw                    = 1.0
+DispCorr                = EnerPres
+
+tcoupl                  = V-rescale
+tc-grps                 = Protein Water_and_ions
+tau-t                   = 0.1     0.1
+ref-t                   = 300     300
+
+pcoupl                  = C-rescale
+pcoupltype              = isotropic
+tau-p                   = 2.0
+ref-p                   = 1.0
+compressibility         = 4.5e-5
+refcoord-scaling        = com
+
+gen-vel                 = no
