@@ -14,13 +14,13 @@
 зарядом**, а химические связи — пружины. Энергия системы задаётся
 **силовым полем** (у нас Amber99SB-ILDN):
 
-$$
+```math
 U = \underbrace{\sum_{\text{связи}} k_b (b-b_0)^2}_{\text{растяжение}}
-  + \underbrace{\sum_{\text{углы}} k_\theta (\theta-\theta_0)^2}_{\text{изгиб}}
-  + \underbrace{\sum_{\text{торсионы}} k_\phi [1+\cos(n\phi-\delta)]}_{\text{вращение}}
-  + \underbrace{\sum_{i<j} 4\varepsilon_{ij}\left[\left(\tfrac{\sigma_{ij}}{r_{ij}}\right)^{12}-\left(\tfrac{\sigma_{ij}}{r_{ij}}\right)^{6}\right]}_{\text{Леннард-Джонс}}
-  + \underbrace{\sum_{i<j} \frac{q_i q_j}{4\pi\varepsilon_0 r_{ij}}}_{\text{Кулон}}
-$$
++ \underbrace{\sum_{\text{углы}} k_\theta (\theta-\theta_0)^2}_{\text{изгиб}}
++ \underbrace{\sum_{\text{торсионы}} k_\phi [1+\cos(n\phi-\delta)]}_{\text{вращение}}
++ \underbrace{\sum_{i<j} 4\varepsilon_{ij}\left[\left(\tfrac{\sigma_{ij}}{r_{ij}}\right)^{12}-\left(\tfrac{\sigma_{ij}}{r_{ij}}\right)^{6}\right]}_{\text{Леннард-Джонс}}
++ \underbrace{\sum_{i<j} \frac{q_i q_j}{4\pi\varepsilon_0 r_{ij}}}_{\text{Кулон}}
+```
 
 | Слагаемое | Что описывает | Где важно в нашей задаче |
 |---|---|---|
