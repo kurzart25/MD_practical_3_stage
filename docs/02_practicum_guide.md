@@ -265,19 +265,27 @@ cd ../../..
 оценку ошибки (Err.Est.), среднеквадратичное отклонение (RMSD) и дрейф
 (Tot-Drift) за весь расчёт.
 
-Посмотреть графики можно в `xmgrace` или через Python:
+Файлы `.xvg` — обычный текст: столбцы чисел и заголовок. Графики рисуем
+сразу в PNG:
 
 ```bash
-python - << 'EOF'
-import numpy as np, matplotlib.pyplot as plt
-d = np.loadtxt("systems/WT/rep1/qc/npt_pressure_density.xvg", comments=("#", "@"))
-fig, ax = plt.subplots(1, 2, figsize=(10, 3))
-ax[0].plot(d[:, 0], d[:, 1]); ax[0].set_title("Давление, бар")
-ax[1].plot(d[:, 0], d[:, 2]); ax[1].set_title("Плотность, кг/м³")
-for a in ax: a.set_xlabel("время, пс")
-fig.tight_layout(); fig.savefig("qc_npt.png"); print("qc_npt.png")
-EOF
+python analysis/plot_xvg.py systems/WT/rep1/qc/npt_pressure_density.xvg
+python analysis/plot_xvg.py systems/WT/rep1/qc/nvt_temperature.xvg
+python analysis/plot_xvg.py systems/WT/rep1/qc/md_thermo.xvg
 ```
+
+Каждый столбец рисуется на своей панели, в консоль печатаются среднее и SD,
+картинка пишется в `results/<имя файла>.png` (другое имя: `-o имя.png`).
+Если передать несколько файлов, кривые накладываются, например WT и D39A:
+
+```bash
+python analysis/plot_xvg.py systems/{WT,D39A}/rep1/analysis/rmsd_complex.xvg -o results/rmsd_rep1.png
+```
+
+> **Как посмотреть PNG с сервера.** Откройте SFTP-соединение с тем же
+> сервером (в Termius — вкладка SFTP, в VS Code — Remote-SSH, в терминале
+> — `scp`), перейдите в `MD_practical_3_stage/results/` и скачайте файлы к
+> себе.
 
 | Что проверить | Нормально | Тревожный признак |
 |---|---|---|
@@ -324,7 +332,8 @@ gmx hbond -s systems/WT/rep1/md.tpr -f systems/WT/rep1/md_center_lite.xtc \
           -n systems/WT/setup/index.ndx -r Barnase -t Barstar -num hbnum_WT.xvg -tu ns
 ```
 
-> **Вопрос.** Откройте `rmsd_complex.xvg` любой реплики. Почему RMSD в
+> **Вопрос.** Постройте `rmsd_complex.xvg` любой реплики
+> (`python analysis/plot_xvg.py ...`). Почему RMSD в
 > начале быстро растёт, а потом выходит на плато? Что означало бы
 > отсутствие плато?
 
