@@ -50,6 +50,7 @@ scripts/      00 подготовка структуры (PDBFixer)    05 сня
 analysis/     groups.sel (индексные группы), compare.py (сводка WT/D39A),
               interface_hbonds.py (какие H-связи теряются, MDAnalysis),
               alascan_plot.py и alascan_wt.csv (аланиновое сканирование MM/GBSA против эксперимента),
+              mmgbsa_d39a_rep1/ (готовый пример расчёта MM/GBSA из гайда),
               electrostatics_toy.py,
               plot_xvg.py (графики .xvg в PNG)
 vmd/          01 структура 1BRS и окружение D39    03 траектория: интерфейс, H-связи, вода

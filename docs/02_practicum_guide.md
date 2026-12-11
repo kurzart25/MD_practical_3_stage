@@ -554,8 +554,12 @@ MM/GBSA оценивает свободную энергию связывани�
 каждом кадре траектории WT и даёт ΔΔG без новой MD
 ([01_binding_theory.md](01_binding_theory.md), раздел 4).
 
-Для MM/GBSA нужно отдельное окружение с AmberTools и gmx_MMPBSA. Оно
-подключается поверх ib-md, чтобы `gmx` остался версии 2026:
+Для расчёта нужно отдельное окружение с AmberTools и gmx_MMPBSA. Ставить
+его не обязательно: результат расчёта, описанного ниже, уже лежит в
+`analysis/mmgbsa_d39a_rep1/` (`mmgbsa.in`, `result.dat`, `gmx_MMPBSA.log`).
+Без окружения прочитайте разделы «Входной файл» и «Запуск» и переходите к
+«Результату». Окружение подключается поверх ib-md, чтобы `gmx` остался
+версии 2026:
 
 ```bash
 CONDA_PLUGINS_USE_SHARDED_REPODATA=false conda env create -f environment_mmpbsa.yml   # один раз
@@ -565,7 +569,7 @@ export OMPI_MCA_pml=^ucx OMPI_MCA_osc=^ucx OMPI_MCA_btl=^uct   # иначе gmx_
 
 ### Входной файл
 
-Посчитайте D39A по реплике 1 WT сами. Создайте папку и входной файл:
+Посчитайте D39A по реплике 1 WT. Создайте папку и входной файл:
 
 ```bash
 mkdir -p systems_my/WT/mmgbsa && cd systems_my/WT/mmgbsa
@@ -611,10 +615,19 @@ gmx_MMPBSA -O -nogui -i mmgbsa.in \
 самое для комплекса с Ala39.
 
 ```bash
-grep -E "frames|^ΔTOTAL|^ΔΔTOTAL" result.dat
-grep -A1 "RESULT OF ALANINE SCANNING" result.dat
-grep -m1 "ST approach" gmx_MMPBSA.log
 cd ../../..
+```
+
+### Результат
+
+Если вы считали сами, результат лежит в `systems_my/WT/mmgbsa/`; готовый
+результат того же расчёта — в `analysis/mmgbsa_d39a_rep1/`:
+
+```bash
+D=analysis/mmgbsa_d39a_rep1        # или D=systems_my/WT/mmgbsa
+grep -E "frames|^ΔTOTAL|^ΔΔTOTAL" $D/result.dat
+grep -A1 "RESULT OF ALANINE SCANNING" $D/result.dat
+grep -m1 "ST approach" $D/gmx_MMPBSA.log
 ```
 
 Первая строка `ΔTOTAL` — ΔG связывания WT, вторая — мутанта, `ΔΔTOTAL` —

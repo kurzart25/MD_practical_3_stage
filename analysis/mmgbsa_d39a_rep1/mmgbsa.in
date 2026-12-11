@@ -1,0 +1,9 @@
+&general
+sys_name="WT_rep1", startframe=6, interval=100, temperature=300,
+/
+&gb
+igb=5, saltcon=0.150,
+/
+&alanine_scanning
+mutant_res="B:39",
+/

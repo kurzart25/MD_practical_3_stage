@@ -17,3 +17,7 @@ structures/my_*.pdb
 \#*\#
 __pycache__/
 *.dat
+
+# готовый пример расчёта MM/GBSA для гайда
+!analysis/mmgbsa_d39a_rep1/*.dat
+!analysis/mmgbsa_d39a_rep1/*.log
